@@ -45,3 +45,6 @@ use the editor.
 
 ## Shared branding
 - Fresh TV and Fresh Radio headers use src/components/shared/live-brand.tsx and all three sections use SiteFooter; keeps branding consistent in one place.
+
+## Media playback
+- Music/radio pauses on any capture-phase video `play` event in MusicPlayerProvider; keeps audio and FreshFlix video from overlapping without coupling the players.

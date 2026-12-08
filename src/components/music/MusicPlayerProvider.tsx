@@ -152,6 +152,18 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
    audio.pause(); setPlaying(false); setLoading(false);
   } else { if (liveRef.current) audio.load(); start(); }
  }, [currentTrack, start]);
+ // Watching TV or a movie pauses music/radio so the two never play over each other.
+ useEffect(() => {
+  const onPlay = (event: Event) => {
+   const audio = ref.current;
+   if (!(event.target instanceof HTMLVideoElement) || !audio) return;
+   if (!wantsPlayback.current && audio.paused) return;
+   wantsPlayback.current = false; ++request.current;
+   audio.pause(); setPlaying(false); setLoading(false);
+  };
+  document.addEventListener('play', onPlay, true);
+  return () => document.removeEventListener('play', onPlay, true);
+ }, []);
  const close = useCallback(() => {
   wantsPlayback.current = false; ++request.current;
   const audio = ref.current;
