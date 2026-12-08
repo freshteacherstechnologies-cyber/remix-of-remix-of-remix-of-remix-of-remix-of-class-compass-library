@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { isHLSProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from '@vidstack/react';
+import { isHLSProvider, isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from '@vidstack/react';
 import type { LiveTvChannel } from '@/lib/freshflix/live-tv';
 import { VideoLoader } from './VideoLoader';
 import { PlayerGestures } from './PlayerGestures';
 import { LiveTvControls } from './LiveTvControls';
+import { dockOnLeave, rememberHref } from '@/lib/freshflix/video-dock';
+import type { ReactNode } from 'react';
 
-export default function LiveTvPlayer({ channel, onError, onChannelChange }: { channel: LiveTvChannel; onError: () => void; onChannelChange?: (id: string) => void }) {
+export default function LiveTvPlayer({ channel, onError, onChannelChange, mini = false, overlay }: { channel: LiveTvChannel; onError: () => void; onChannelChange?: (id: string) => void; mini?: boolean; overlay?: ReactNode }) {
+  const playing = useRef(false);
+  useEffect(() => {
+    if (mini) return;
+    const path = rememberHref();
+    return () => dockOnLeave(path, playing.current, (href, p) => ({ kind: 'live', channel, href, path: p }));
+  }, [channel.id]);
   const [loading, setLoading] = useState(true);
   const [restart, setRestart] = useState(0);
   const player = useRef<MediaPlayerInstance>(null);
@@ -67,9 +75,11 @@ export default function LiveTvPlayer({ channel, onError, onChannelChange }: { ch
         instance.muted = true;
         void instance.play().catch(() => setLoading(false));
       }}
-      onPause={() => setLoading(false)}
+      onPlay={() => { playing.current = true; }}
+      onPause={() => { playing.current = false; setLoading(false); }}
       onError={handleError}
       onProviderChange={provider => {
+        if (isVideoProvider(provider)) provider.video.setAttribute('autopictureinpicture', '');
         if (!isHLSProvider(provider)) return;
         provider.library = () => import('hls.js');
         provider.config = {
@@ -86,7 +96,7 @@ export default function LiveTvPlayer({ channel, onError, onChannelChange }: { ch
       <MediaProvider />
       <PlayerGestures />
       <VideoLoader loading={loading} />
-      <LiveTvControls channel={channel} {...(onChannelChange ? { onChannelChange } : {})} />
+      {mini ? overlay : <LiveTvControls channel={channel} {...(onChannelChange ? { onChannelChange } : {})} />}
     </MediaPlayer>
   );
 }
