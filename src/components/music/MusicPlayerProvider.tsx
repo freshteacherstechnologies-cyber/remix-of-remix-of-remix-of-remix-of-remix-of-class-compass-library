@@ -332,6 +332,8 @@ export function GlobalMusicPlayer() {
    </DialogPortal>
   </Dialog>
  </>;
+ // Off Fresh Radio the scope stays mounted so the player follows visitors across every section.
+ return onRadio ? content : <div ref={setScope} className="music-player-scope">{content}</div>;
 }
 
 function PlayerLoadingStatus() {
