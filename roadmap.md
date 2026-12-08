@@ -1,0 +1,16 @@
+# Repository app import
+- [x] Movie ten-second seek controls and live TV status/channel switching — verified with real taps on phone and desktop.
+- [x] Start live TV immediately from channel links and guide cards; verified real single-click playback and channel switching on desktop and phone, with direct guide visits staying paused and 19 tests passing.
+- [x] Remove Live TV footer and broadcaster link, and verify controls-only screen taps and movie double-tap seeking with controlled test streams on desktop and phone.
+- [x] Feature regional Ugandan Live TV in the FreshFlix homepage carousel and verify channel links, controls, and phone layout.
+- [x] Copy the complete library, radio, and FreshFlix app and bundled assets.
+- [x] Preserve compatible providers and public endpoints.
+- [x] Run source tests and verify library navigation, search, document rendering, real radio play/pause, and FreshFlix detail pages on desktop and phone.
+- [x] Record externally blocked verification and publishing actions in the migration ledger.
+- [ ] Restore six radio logos — blocked: source points to old project-only assets; external asset candidates return 404.
+  - Re-checked 2026-12-08: 9 of 66 station logo URLs are dead (Capital FM, Teshuvah Radio, NRG Radio Uganda, Christian Life Radio, Free Sports Radio, Jembe FM, Bugwere FM, Toyah Soul Radio, Dove Radio); the radio UI already falls back to station initials, so this is cosmetic polish, not a visible break.
+- [ ] Verify TMDB enrichment and public movie-data — blocked: existing TMDB key not supplied; secure form skipped.
+- [x] Verify external movie/live-TV playback — 13 of 16 live TV channels play on desktop (Bukedde TV 1/2, TV West, Wan Luo, Tooro, Tayari West, KRC, KTV, Dream, Doxa, Ark, KBS, Spark); BTV, Alpha Digital and FORT TV stay off air; a catalog movie plays with no page errors.
+  - Re-checked 2026-12-08: BTV, Alpha Digital and FORT TV all play on desktop at 1280x720 with time advancing, so the off-air note above is stale; all 16 are being re-verified.
+- [ ] Publish and configure destination canonical domain — blocked: destination domain and publishing decision belong to the user.
+- [x] TV cards as plain thumbnails, "Other TV channels" on channel pages, search + dropdown filters on the all-channels page and Fresh Radio — verified on phone.
